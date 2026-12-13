@@ -2,21 +2,30 @@
 
 int main(void)
 {
-    int x[3][3];
-    int *p = &x[0][0];
-    int a, b;
-    for (a = 0; a < 9; a++)
+    int numbers[3][3];
+    int *pointer = &numbers[0][0];
+    int row, col, index;
+
+    /* 9個の整数をポインタを使って読み込む */
+    for (index = 0; index < 9; index++)
     {
-        scanf("%d", p + a);
+        scanf("%d", pointer + index);
     }
-    for (a = 0; a < 3; a++)
+
+    /* 読み込んだ整数を3行3列で表示する */
+    for (row = 0; row < 3; row++)
     {
-        for (b = 0; b < 3; b++)
+        for (col = 0; col < 3; col++)
         {
-            printf("%d", *(p + b * 3 + a));
-            if (b < 2) printf(" ");
+            printf("%d", *(pointer + col * 3 + row));
+
+            if (col < 2)
+            {
+                printf(" ");
+            }
         }
         printf("\n");
     }
+
     return 0;
 }
